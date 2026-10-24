@@ -4,157 +4,231 @@
 
 ## 1. Project Delivery Lifecycle
 
-The development of **Rudhaif Perfumes** adheres strictly to a **milestone-gated, documentation-first engineering workflow**. Progression between phases requires meeting all defined acceptance criteria and obtaining formal stakeholder sign-off.
+The development of **Rudhaif Perfumes** adheres strictly to the approved **11-phase, milestone-gated, documentation-first engineering roadmap**. Progression between phases requires meeting all defined acceptance criteria and obtaining formal stakeholder sign-off.
 
 ```
-+-----------------------------------------------------------------------------------+
-| PHASE 1: Initialization & Foundation Documentation (CURRENT)                      |
-+-----------------------------------------------------------------------------------+
-                                         │
-                                         ▼ [Approval Gate 1]
-+-----------------------------------------------------------------------------------+
-| PHASE 2: Application Scaffolding, Tooling & Database Core                         |
-+-----------------------------------------------------------------------------------+
-                                         │
-                                         ▼ [Approval Gate 2]
-+-----------------------------------------------------------------------------------+
-| PHASE 3: Luxury Storefront & Fragrance Catalog Experience                         |
-+-----------------------------------------------------------------------------------+
-                                         │
-                                         ▼ [Approval Gate 3]
-+-----------------------------------------------------------------------------------+
-| PHASE 4: Cart, Checkout, Online Payment Gateway & Resend Notification Pipeline   |
-+-----------------------------------------------------------------------------------+
-                                         │
-                                         ▼ [Approval Gate 4]
-+-----------------------------------------------------------------------------------+
-| PHASE 5: Customer Account Portal & Administrative Back-Office                     |
-+-----------------------------------------------------------------------------------+
-                                         │
-                                         ▼ [Approval Gate 5]
-+-----------------------------------------------------------------------------------+
-| PHASE 6: Security Audit, Core Web Vitals Optimization & Production Deployment     |
-+-----------------------------------------------------------------------------------+
+Phase 1: Project Planning & Architecture (CURRENT)
+   │
+   ▼ [Approval Gate 1]
+Phase 2: Design Exploration (Visual tokens, flacon photography guidelines, UI prototypes)
+   │
+   ▼ [Approval Gate 2]
+Phase 3: Application Foundation (Next.js App Router, TypeScript, Tailwind, shadcn/ui)
+   │
+   ▼ [Approval Gate 3]
+Phase 4: Database & Backend Foundation (PostgreSQL, Prisma schema, Auth.js, Cloudinary, Resend)
+   │
+   ▼ [Approval Gate 4]
+Phase 5: Storefront Implementation & Integration (Homepage, catalog PLP, sensory PDP, note pyramids)
+   │
+   ▼ [Approval Gate 5]
+Phase 6: Cart & Checkout (Cart drawer persistence, Indian address & pincode validation)
+   │
+   ▼ [Approval Gate 6]
+Phase 7: Payments & Notifications (Gateway integration, UPI/card modal, webhooks, Resend emails)
+   │
+   ▼ [Approval Gate 7]
+Phase 8: Administrative Dashboard (Catalog CRUD, variant inventory, order pipeline, tracking)
+   │
+   ▼ [Approval Gate 8]
+Phase 9: UI/UX Refinement (Micro-interactions, mobile polish, accessibility, reduced-motion)
+   │
+   ▼ [Approval Gate 9]
+Phase 10: QA, Security & Deployment (Audits, Core Web Vitals, production launch, live mode)
+   │
+   ▼ [Approval Gate 10]
+Phase 11: Post-Launch Improvements (International expansion, multi-currency, loyalty, analytics)
 ```
+
+> **Critical Process Rule:** Application scaffolding (Phase 3) must NOT precede Design Exploration (Phase 2). All visual foundations and design tokens must be explored and aligned before writing application code.
 
 ---
 
-## 2. Detailed Milestone Breakdown
+## 2. Detailed Milestone Breakdown (Approved 11-Phase Plan)
 
-### Phase 1: Initialization & Foundation Preparation (Current Stage)
-- **Status:** **In Progress / Ready for Review**
-- **Objective:** Establish architectural guidelines, requirements, database models, API contracts, design system, and Git baseline before generating code.
+### Phase 1: Project Planning & Architecture (Current Stage)
+- **Status:** **Ready for Sign-Off**
+- **Objective:** Establish the comprehensive documentation suite, architecture boundaries, conceptual data models, API contracts, design system specifications, and Git foundation.
 - **Key Deliverables:**
-  - Complete project documentation suite (`README.md`, `PROJECT_REQUIREMENTS.md`, `TECH_STACK.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `DESIGN_SYSTEM.md`, `IMPLEMENTATION_PLAN.md`).
-  - `.gitignore` configured to prevent leakage of environment keys and artifacts.
-  - Initialized Git repository on branch `main`.
-  - Comprehensive report highlighting unresolved decisions for stakeholder sign-off.
+  - All 8 foundational documents (`README.md`, `PROJECT_REQUIREMENTS.md`, `TECH_STACK.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `DESIGN_SYSTEM.md`, `IMPLEMENTATION_PLAN.md`).
+  - Production-grade `.gitignore` and sanitized `.env.example`.
+  - Initialized Git repository on `main` branch with clean initial commit.
+  - Identification of all unresolved business decisions (payment gateway vendor, logistics partner, GST details, legal texts).
 - **Acceptance Criteria:**
-  - [x] Zero application or package code generated prematurely.
-  - [x] All 8 foundational documentation files created and strictly aligned.
-  - [x] Payment gateway ambiguity explicitly flagged without premature assumption.
-  - [x] Indian market constraints (INR, PIN codes, online-only) embedded across all documents.
-  - [x] Git repository initialized locally with clean initial state.
+  - [x] Zero application code or npm dependencies installed prematurely.
+  - [x] All 8 foundational documents complete, mutually consistent, and cross-referenced.
+  - [x] Indian market constraints (INR, PIN codes, 10-digit mobile, online-only/no COD) fully articulated.
+  - [x] Payment gateway vendor left unresolved without premature assumption.
+  - [x] Git repository clean with no credentials tracked.
 
 ---
 
-### Phase 2: Application Scaffolding & Core Infrastructure
+### Phase 2: Design Exploration
 - **Prerequisites:** Formal sign-off on Phase 1 deliverables.
-- **Objective:** Initialize the Next.js application, configure styling, setup database models in Prisma, and integrate core third-party SDKs.
+- **Objective:** Translate the luxury brand vision into detailed visual design explorations, tokens, component mockups, and sensory art direction before engineering code.
 - **Key Tasks:**
-  1. Initialize Next.js (App Router, TypeScript, ESLint, Tailwind CSS).
-  2. Install and configure `shadcn/ui` with custom luxury tokens (`rounded-none`/`rounded-sm`, gold/noir theme).
-  3. Author `prisma/schema.prisma` matching the logical schema in `DATABASE_SCHEMA.md`.
-  4. Run initial database migration against PostgreSQL.
-  5. Configure Cloudinary client and signed upload route handler.
-  6. Configure Resend client and React Email layout boilerplate.
-  7. Implement Auth.js session handling with Prisma adapter.
+  1. Explore and validate the luxury color palette: Noir foundation, Alabaster cream, and Royal Gold/Bronze metallic accents.
+  2. Typographic pairings and editorial hierarchy validation (`Cormorant Garamond` + `Plus Jakarta Sans`).
+  3. Design tactile component specifications:
+     - Signature Olfactory Pyramid component (Top, Heart, Base visual hierarchy).
+     - Flacon volume selector chips (30ml, 50ml, 100ml) with luxury border treatments.
+     - Glassmorphic navigation bar and Slide-over Cart drawer.
+  4. Establish comprehensive Product Photography Art Direction (lighting, flacon angles, 3:4 aspect ratio, background tones).
+  5. Responsive layout wireframes for mobile (360px–428px), tablet (768px), and wide desktop (1440px+).
+  6. Accessibility and reduced-motion interaction definitions.
 - **Acceptance Criteria:**
-  - Next.js application builds without TypeScript errors or lint warnings.
-  - PostgreSQL schema successfully synchronized via Prisma.
-  - Seed script successfully populates initial categories and sample fragrance notes.
-  - Environment variable validator (via Zod) confirms all required keys at startup.
+  - Complete visual design spec approved by stakeholders.
+  - Photography guidelines documented for catalog asset onboarding.
+  - No application code written; pure design artifact and token exploration.
 
 ---
 
-### Phase 3: Brand Identity & Storefront Experience
-- **Prerequisites:** Successful completion of Phase 2.
-- **Objective:** Deliver an immersive, high-luxury customer storefront.
+### Phase 3: Application Foundation
+- **Prerequisites:** Sign-off on Phase 2 design exploration.
+- **Objective:** Scaffold the single modular Next.js application with TypeScript, Tailwind CSS, and headless UI primitives.
 - **Key Tasks:**
-  1. Build global layout: luxury navigation bar with glassmorphic effect, brand logo, bag trigger, and footer.
-  2. Implement Homepage: Hero section with storytelling typography, Featured Fragrances, Olfactory Family Collections, and Artisanal Philosophy section.
-  3. Implement Product Listing Page (PLP) with dynamic filters: Olfactory Family, Concentration, and Price Range.
-  4. Implement Product Detail Page (PDP):
-     - Interactive Cloudinary image gallery.
-     - Volume selector (30ml / 50ml / 100ml) with live price update.
+  1. Initialize Next.js project using App Router and strict TypeScript configuration.
+  2. Configure Tailwind CSS with the approved luxury tokens from Phase 2.
+  3. Install and customize `shadcn/ui` base primitives (sharp `rounded-none`/`rounded-sm` geometry, custom gold focus states).
+  4. Implement application route group structure: `(storefront)`, `(admin)`, `(auth)`, and `api/`.
+  5. Establish global layout shells, root providers, font loaders (`next/font`), and SEO metadata templates.
+- **Acceptance Criteria:**
+  - Clean build without TypeScript errors or lint warnings.
+  - Design tokens correctly configured and rendered in isolation.
+  - Route groups separated according to architectural boundaries.
+
+---
+
+### Phase 4: Database & Backend Foundation
+- **Prerequisites:** Sign-off on Phase 3 foundation.
+- **Objective:** Instantiate the PostgreSQL database, generate physical Prisma models, configure Auth.js, and connect third-party media/email services.
+- **Key Tasks:**
+  1. Author physical `prisma/schema.prisma` matching the logical schema in `DATABASE_SCHEMA.md`.
+  2. Execute initial database migration to PostgreSQL.
+  3. Create database seed script (`prisma/seed.ts`) populating fragrance categories, sample olfactory notes, and default admin user.
+  4. Configure Auth.js (NextAuth v5) with Prisma adapter and Role-Based Access Control (`CUSTOMER`, `ADMIN`, `FULFILLMENT`).
+  5. Set up Cloudinary server-side SDK and signed upload endpoint (`/api/media/sign`).
+  6. Set up Resend client and React Email layout scaffolding.
+- **Acceptance Criteria:**
+  - Database schema successfully migrated and verified via Prisma Studio.
+  - Seed script runs idempotently.
+  - Auth.js session persists securely with role-based middleware enforcement.
+  - Cloudinary signed upload token generator verified.
+
+---
+
+### Phase 5: Storefront Implementation & Integration
+- **Prerequisites:** Sign-off on Phase 4 backend foundation.
+- **Objective:** Deliver the customer-facing digital flagship storefront.
+- **Key Tasks:**
+  1. Luxury Homepage: Hero storytelling section, curated collections, featured artisanal perfumes, brand heritage showcase.
+  2. Product Listing Page (PLP): Grid layout, filters (Olfactory Family, Concentration, Price), sorting.
+  3. Product Detail Page (PDP):
+     - High-resolution Cloudinary gallery with responsive image zoom.
+     - Dynamic volume variant selector (30ml, 50ml, 100ml) with instantaneous price/SKU synchronization.
      - Signature Olfactory Pyramid component (Top, Heart, Base notes).
-     - Longevity and sillage indicators.
-     - "Add to Bag" mutation with optimistic UI feedback.
-  5. Implement persistent Cart Slide-over drawer with item quantity adjustments.
+     - Longevity, sillage, and formulation metadata.
+     - "Add to Bag" Server Action with optimistic UI.
+  4. Fragrance Discovery Guide / Notes exploration module.
 - **Acceptance Criteria:**
-  - Perfect adherence to `DESIGN_SYSTEM.md` typography and color palette.
-  - Mobile responsive from 360px viewport up to 4K displays.
-  - Zero layout shift during image or font loading (CLS < 0.05).
+  - Storefront renders with sub-second page loads and zero layout shifts.
+  - Olfactory pyramid component fully interactive and responsive.
+  - Accurate data fetching via React Server Components with tag-based revalidation.
 
 ---
 
-### Phase 4: Cart, Checkout, Online Payment & Notifications
-- **Prerequisites:** Payment Gateway merchant credentials confirmed; completion of Phase 3.
-- **Objective:** Seamless, secure, online-only purchasing pipeline tailored to the Indian market.
+### Phase 6: Cart & Checkout
+- **Prerequisites:** Sign-off on Phase 5 storefront.
+- **Objective:** Frictionless shopping cart and single-page checkout optimized for Indian consumers.
 - **Key Tasks:**
-  1. Implement single-page checkout flow with Indian address input (6-digit PIN validation, auto-state detection, 10-digit mobile number).
-  2. Integrate selected Payment Gateway (e.g., Razorpay / Cashfree):
-     - Server Action to initialize order session in INR.
-     - Client-side checkout modal supporting UPI (QR/Intent), Cards, and Net Banking.
-  3. Implement payment webhook endpoint (`/api/webhooks/payment`):
-     - Cryptographic HMAC signature verification.
-     - Idempotent order status update (`PAID`).
-     - Real-time stock decrement inside database transaction.
-  4. Implement transactional emails via Resend:
-     - HTML luxury order confirmation email with itemized invoice.
+  1. Cart Drawer: Persistent slide-over sheet supporting guest session tokens and database syncing for authenticated users.
+  2. Quantity adjustments, item removal, and subtotal recalculation.
+  3. Single-Page Checkout view:
+     - Contact details (mandatory 10-digit Indian mobile number).
+     - Indian delivery address form (6-digit PIN code validation, automated state resolution).
+     - Transparent order summary (subtotal, shipping charges, GST tax breakdown).
 - **Acceptance Criteria:**
-  - Successful end-to-end test checkout using gateway sandbox.
-  - Cash on Delivery (COD) strictly unavailable.
-  - Tamper-proof server-side price calculation.
-  - Instant transactional email delivered on successful payment.
+  - Guest cart seamless transition upon user login.
+  - Strictly online checkout (Cash on Delivery options completely absent).
+  - Indian address validation prevents invalid PIN or phone inputs.
 
 ---
 
-### Phase 5: Customer Portal & Administrative Back-Office
-- **Prerequisites:** Completion of Phase 4.
-- **Objective:** Empower customers to track orders and provide administrators full operational control.
+### Phase 7: Payments & Notifications
+- **Prerequisites:** Merchant gateway approval (Razorpay/Cashfree); sign-off on Phase 6.
+- **Objective:** Secure, RBI-compliant online payment processing and automated transactional emails.
 - **Key Tasks:**
-  1. Customer Portal:
-     - Order history list with current delivery status.
-     - Saved Indian shipping addresses management.
-  2. Admin Authentication & RBAC protection (`/admin/*`).
-  3. Admin Product Management:
-     - Multi-step product creation/editing modal (details, notes, variants, Cloudinary image upload).
-     - Stock inventory adjustments with low-stock alerts.
-  4. Admin Order Pipeline:
-     - Filter orders by status (`PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`).
-     - AWB tracking number entry and dispatch notification trigger.
-  5. Executive Dashboard: Basic revenue metrics, order volumes, and top-selling fragrances.
+  1. Integrate selected Payment Gateway client SDK (UPI Intent, Cards, Net Banking).
+  2. Implement order creation Server Action (`initiateCheckoutAction`) with server-side price verification and stock checking.
+  3. Implement webhook handler (`POST /api/webhooks/payment`) with cryptographic HMAC signature verification.
+  4. Idempotent payment processing: Mark order `PAID`, record transaction in `PaymentRecord`, atomically decrement inventory.
+  5. Resend transactional emails: Beautiful HTML order confirmation receipt with itemized invoice.
 - **Acceptance Criteria:**
-  - Non-admin users are strictly blocked from accessing `/admin` routes.
-  - Admins can create and edit products with live storefront reflection.
-  - Admins can update order statuses and enter courier tracking IDs.
+  - 100% successful sandbox checkout across UPI, Card, and Net Banking channels.
+  - Webhooks reject spoofed signatures and handle duplicate callbacks idempotently.
+  - Confirmation emails dispatched instantaneously upon successful payment capture.
 
 ---
 
-### Phase 6: Performance, Security Audit & Launch Readiness
-- **Prerequisites:** Completion of Phase 5.
-- **Objective:** Hardening, audit, and production deployment.
+### Phase 8: Administrative Dashboard
+- **Prerequisites:** Sign-off on Phase 7 payments.
+- **Objective:** Comprehensive back-office management for store owners and fulfillment staff.
 - **Key Tasks:**
-  1. Core Web Vitals optimization (LCP < 2.0s, INP < 100ms).
-  2. Security audit: OWASP Top 10 checklist, CSRF checks, rate limiting on sensitive routes.
-  3. Dynamic SEO: OpenGraph tags, sitemap.xml, robots.txt, and JSON-LD structured data for products.
-  4. Legal document integration (Terms, Returns, Privacy).
-  5. Production deployment and monitoring configuration.
+  1. Secure `/admin` dashboard protected by Next.js middleware and server-side RBAC checks.
+  2. Catalog Management: CRUD for products, variants (SKU, price, stock), categories, and fragrance notes.
+  3. Cloudinary direct-upload modal for perfume flacon photography.
+  4. Order Lifecycle Pipeline: Filter by status (`PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`).
+  5. Shipment Fulfillment: Enter courier name and AWB tracking number; trigger dispatch notification email to customer.
+  6. Inventory Monitoring: Real-time stock counts and low-inventory warnings.
+- **Acceptance Criteria:**
+  - Non-admin users strictly denied access to `/admin`.
+  - Admin changes immediately reflected on storefront via Next.js cache revalidation.
+  - Fulfillment operators can assign tracking numbers and transition order statuses.
+
+---
+
+### Phase 9: UI/UX Refinement
+- **Prerequisites:** Sign-off on Phase 8 admin dashboard.
+- **Objective:** Elevate visual polish, micro-animations, mobile feel, and accessibility to luxury standards.
+- **Key Tasks:**
+  1. Micro-animations: Smooth flacon zooms, gold border shimmers, modal entrance transitions.
+  2. Implement `@media (prefers-reduced-motion: reduce)` fallbacks across all animated elements.
+  3. Comprehensive WCAG 2.1 AA accessibility audit: screen reader testing for note pyramids, color contrast verification.
+  4. Mobile UX ergonomics review: touch targets (minimum 44x44px), sticky checkout actions, thumb-friendly cart drawer.
+- **Acceptance Criteria:**
+  - Zero jarring animations or layout jumps.
+  - Perfect accessibility compliance across keyboard navigation and assistive technology.
+  - 100% adherence to luxury aesthetic principles.
+
+---
+
+### Phase 10: QA, Security & Deployment
+- **Prerequisites:** Sign-off on Phase 9 refinement.
+- **Objective:** Final system hardening, comprehensive testing, and production deployment.
+- **Key Tasks:**
+  1. End-to-end purchasing test suite (Cart -> Address -> Payment -> Webhook -> Email).
+  2. Security hardening: OWASP Top 10 review, rate limiting on auth and checkout endpoints, CSRF validation.
+  3. SEO audit: Dynamic OpenGraph meta tags, XML sitemap, `robots.txt`, JSON-LD Schema (`Product`, `BreadcrumbList`).
+  4. Core Web Vitals optimization (LCP < 2.0s, CLS < 0.05, INP < 100ms).
+  5. Production deployment to Vercel/managed cloud; switch payment gateway from Test to Live credentials.
 - **Acceptance Criteria:**
   - 95+ score on Google Lighthouse across Desktop & Mobile.
-  - Passing security review with no sensitive environment variables exposed.
-  - Production payment gateway keys switched from test mode to live mode.
+  - Zero sensitive environment variables exposed in client bundles.
+  - Live end-to-end transaction verified in production environment.
+
+---
+
+### Phase 11: Post-Launch Improvements
+- **Prerequisites:** Live store operation and stakeholder review.
+- **Objective:** Continuous enhancement and scaling beyond the MVP baseline.
+- **Key Tasks:**
+  1. International expansion readiness: Multi-currency display, international shipping carrier integrations.
+  2. Customer review and rating system with olfactory feedback (longevity rating, sillage rating).
+  3. Personalized fragrance finder quiz / discovery concierge.
+  4. Loyalty program and exclusive sample discovery club.
+  5. Advanced analytics: Conversion funnel tracking, cohort retention, olfactory preference insights.
+- **Acceptance Criteria:**
+  - New capabilities introduced iteratively without disrupting core storefront operations.
 
 ---
 
@@ -162,6 +236,7 @@ The development of **Rudhaif Perfumes** adheres strictly to a **milestone-gated,
 
 | Risk / Dependency | Impact | Mitigation Strategy |
 | :--- | :--- | :--- |
-| **Payment Gateway KYC Approval Delay** | High | Abstract payment gateway behind a clean adapter interface (`lib/payments/adapter.ts`). Develop against mock or test mode until merchant verification completes. |
-| **Fragrance Asset Quality** | Medium | Utilize Cloudinary automated transformations; define minimum flacon asset guidelines (1200x1600px clean background). |
-| **Concurrent Inventory Depletion** | High | Execute checkout orders within Prisma `$transaction` with row-level stock checks to prevent overselling limited batches. |
+| **Payment Gateway KYC Approval Delay** | High | Abstract payment gateway behind vendor-agnostic adapter (`lib/payments/adapter.ts`). Develop against mock sandbox until merchant KYC verification completes. |
+| **Fragrance Asset Quality** | Medium | Establish rigid Phase 2 photography guidelines; utilize Cloudinary automated transformations (`f_auto, q_auto`). |
+| **Concurrent Inventory Depletion** | High | Execute checkout orders within Prisma `$transaction` with row-level stock checks to prevent overselling limited flacon batches. |
+| **Pincode Delivery Serviceability** | Medium | Maintain serviceable Indian postal PIN code list in database; validate during checkout address entry before initiating payment. |

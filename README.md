@@ -19,8 +19,9 @@
 
 This project follows a strict **documentation-first, milestone-based development lifecycle**. 
 
-* **Current Stage:** Phase 1 — Project Initialization & Foundation Preparation.
-* **Application Scaffolding:** Pending formal sign-off on Phase 1 foundation artifacts.
+* **Current Stage:** Phase 1 — Project Planning & Architecture (Phase 1 of 11).
+* **Next Stage:** Phase 2 — Design Exploration (Visual tokens, flacon photography guidelines, UI prototypes).
+* **Application Foundation:** Phase 3 (Strictly following Phase 2 sign-off).
 * **Branch Strategy:** `main` (production-ready releases), `develop` (integration), and feature branches (`feat/*`, `fix/*`, `docs/*`).
 
 ---

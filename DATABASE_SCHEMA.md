@@ -8,7 +8,7 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - **Financial & Transactional Integrity:** Full relational consistency with foreign key constraints, unique indexes, and audit timestamps.
 - **Historical Snapshot Preservation:** Line items and orders store product titles, variant details, and prices at time of purchase to ensure price changes never corrupt past order records.
 - **Perfume Domain Richness:** Dedicated entities for fragrance notes (Top, Heart, Base), volume variants, and olfactory classifications.
-- **Controlled Finalization:** This document specifies the **conceptual and logical schema**. Physical Prisma model syntax and migrations will be formally generated in Phase 2.
+- **Controlled Finalization:** This document specifies the **conceptual and logical schema**. Physical Prisma model syntax and migrations will be formally generated in Phase 4.
 
 ---
 
@@ -36,13 +36,13 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 |  PaymentRecord   |                   | *                +--------------------+
 | (Gateway Trans)  |         +------------------+         | ProductImage       |
 +------------------+         |     CartItem     |         | (Cloudinary Media) |
-                             +------------------+         +--------------------+
-                                       | *                         | 1
-                                       |                           |
-                             +------------------+                  | *
-                             |       Cart       |         +--------------------+
-                             | (Guest / Member) |         | ProductNoteMap     |
-                             +------------------+         +--------------------+
+         | 1                 +------------------+         +--------------------+
+         |                             | *                         | 1
+         v 1                           |                           |
++------------------+         +------------------+                  | *
+|  ShipmentRecord  |         |       Cart       |         +--------------------+
+| (AWB / Tracking) |         | (Guest / Member) |         | ProductNoteMap     |
++------------------+         +------------------+         +--------------------+
                                                                    | *
                                                                    | 1
                                                           +--------------------+
@@ -96,7 +96,7 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - `displayOrder` (Int, default: 0)
 
 #### `Product`
-*The core fragrance entity.*
+*The core fragrance entity representing master perfume identity.*
 - `id` (UUID / CUID, Primary Key)
 - `categoryId` (UUID, Foreign Key -> `Category.id`)
 - `name` (String, e.g., "Sultan's Velvet")
@@ -123,26 +123,26 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
   - `tier` (Enum: `TOP`, `HEART`, `BASE`)
 
 #### `ProductVariant`
-*Manages bottle volumes, SKUs, inventory, and pricing in INR.*
+*Manages purchasable bottle volumes, SKUs, inventory, and variant-specific pricing in INR.*
 - `id` (UUID / CUID, Primary Key)
 - `productId` (UUID, Foreign Key -> `Product.id`, Cascade Delete)
-- `sku` (String, Unique, e.g., "RUD-SLV-50ML")
+- `sku` (String, Unique, Indexed, e.g., "RUD-SLV-50ML")
 - `volumeMl` (Int, e.g., 30, 50, 100)
-- `priceInr` (Decimal/Int, price in paise or rupees, e.g., 4999.00)
-- `compareAtPriceInr` (Decimal/Int, optional MSRP/strikethrough)
+- `priceInr` (Decimal(10, 2), unit price in INR)
+- `compareAtPriceInr` (Decimal(10, 2), optional MSRP/strikethrough)
 - `stockQuantity` (Int, default: 0)
 - `lowStockThreshold` (Int, default: 5)
 - `isAvailable` (Boolean, default: true)
 
 #### `ProductImage`
-*Cloudinary-hosted product assets.*
+*Cloudinary-hosted product assets with deterministic ordering.*
 - `id` (UUID / CUID, Primary Key)
 - `productId` (UUID, Foreign Key -> `Product.id`, Cascade Delete)
 - `publicId` (String, Cloudinary resource ID)
 - `secureUrl` (String, optimized Cloudinary CDN URL)
-- `altText` (String)
-- `displayOrder` (Int, default: 0)
-- `isPrimary` (Boolean, default: false)
+- `altText` (String, descriptive accessibility text)
+- `displayOrder` (Int, default: 0, determines visual presentation order)
+- `isPrimary` (Boolean, default: false, thumbnail representation)
 
 ---
 
@@ -152,7 +152,7 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - `Cart`:
   - `id` (UUID / CUID, Primary Key)
   - `userId` (UUID, Foreign Key -> `User.id`, nullable, Unique)
-  - `sessionToken` (String, nullable, Indexed for guest carts)
+  - `sessionToken` (String, nullable, Indexed for guest checkout persistence)
   - `updatedAt` (DateTime)
 - `CartItem`:
   - `id` (UUID / CUID, Primary Key)
@@ -165,35 +165,35 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 ### 3.4 Order & Financial Transaction Domain
 
 #### `Order`
-*Immutable record of confirmed or pending purchases.*
+*Immutable master record of customer purchases.*
 - `id` (UUID / CUID, Primary Key)
-- `orderNumber` (String, Unique, e.g., `"RUD-2026-10492"`)
+- `orderNumber` (String, Unique, Indexed, e.g., `"RUD-2026-10492"`)
 - `userId` (UUID, Foreign Key -> `User.id`, nullable for guest checkout)
 - `customerEmail` (String, Indexed)
-- `customerPhone` (String)
-- `shippingAddressSnapshot` (JSON, immutable snapshot of delivery address)
+- `customerPhone` (String, 10-digit Indian mobile)
+- `shippingAddressSnapshot` (JSON, immutable frozen snapshot of recipient address and PIN)
 - `status` (Enum: `PENDING_PAYMENT`, `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `REFUNDED`)
-- `subtotalInr` (Decimal)
-- `taxAmountInr` (Decimal, GST portion)
-- `shippingFeeInr` (Decimal, default: 0.00 for free luxury delivery)
-- `totalAmountInr` (Decimal, final paid amount in INR)
+- `subtotalInr` (Decimal(10, 2))
+- `taxAmountInr` (Decimal(10, 2), GST portion — calculated based on approved tax policy)
+- `shippingFeeInr` (Decimal(10, 2), default: 0.00 for complimentary luxury delivery)
+- `totalAmountInr` (Decimal(10, 2), final paid amount in INR)
 - `currency` (String, default: `"INR"`)
 - `createdAt` / `updatedAt` (DateTime)
 
 #### `OrderItem`
-*Historical line-item snapshot preserving product state at checkout.*
+*Historical line-item snapshot preserving product details and price at time of purchase.*
 - `id` (UUID / CUID, Primary Key)
 - `orderId` (UUID, Foreign Key -> `Order.id`, Cascade Delete)
 - `variantId` (UUID, nullable, Foreign Key -> `ProductVariant.id` with `SetNull` on delete)
-- `productName` (String, snapshot)
-- `variantSku` (String, snapshot)
-- `volumeMl` (Int, snapshot)
-- `unitPriceInr` (Decimal, snapshot)
+- `productName` (String, frozen snapshot)
+- `variantSku` (String, frozen snapshot)
+- `volumeMl` (Int, frozen snapshot)
+- `unitPriceInr` (Decimal(10, 2), frozen snapshot)
 - `quantity` (Int)
-- `totalPriceInr` (Decimal)
+- `totalPriceInr` (Decimal(10, 2))
 
 #### `PaymentRecord`
-*Cryptographically verified gateway transaction records.*
+*Cryptographically verified gateway transaction records supporting webhook idempotency.*
 - `id` (UUID / CUID, Primary Key)
 - `orderId` (UUID, Unique, Foreign Key -> `Order.id`)
 - `gatewayProvider` (String, e.g., `"RAZORPAY"`, `"CASHFREE"`)
@@ -201,14 +201,27 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - `gatewayPaymentId` (String, nullable, Indexed)
 - `gatewaySignature` (String, nullable)
 - `status` (Enum: `INITIATED`, `SUCCESS`, `FAILED`, `REFUNDED`)
-- `amountInr` (Decimal)
-- `rawPayload` (JSON, webhook audit trace)
+- `amountInr` (Decimal(10, 2))
+- `rawPayload` (JSON, immutable audit trace of webhook body)
+- `createdAt` / `updatedAt` (DateTime)
+
+#### `ShipmentRecord`
+*Fulfillment tracking record for dispatched orders.*
+- `id` (UUID / CUID, Primary Key)
+- `orderId` (UUID, Unique, Foreign Key -> `Order.id`, Cascade Delete)
+- `carrierName` (String, e.g., `"BlueDart"`, `"Delhivery"`, `"DTDC"`)
+- `trackingNumber` (String, AWB number, Indexed)
+- `trackingUrl` (String, optional direct tracking link)
+- `dispatchedAt` (DateTime)
+- `deliveredAt` (DateTime, nullable)
 - `createdAt` / `updatedAt` (DateTime)
 
 ---
 
-## 4. Key Constraints & Migration Rules
+## 4. Key Constraints & Precision Rules
 
-1. **Precision for Currency:** Monetary columns will use `Decimal(10, 2)` or integer cents/paise representation to avoid IEEE 754 floating-point rounding errors.
-2. **Soft Deletions vs Inactive Flags:** Products and variants utilize `isActive: Boolean` rather than hard deletion to prevent broken foreign key references in historical orders.
-3. **Optimistic Locking:** Stock reservation during checkout concurrency will employ versioning or transactional atomic updates (`stockQuantity >= requestedQuantity`).
+1. **Monetary Precision:** All currency fields store values using `Decimal(10, 2)` to eliminate floating-point representation errors. Currency is strictly Indian Rupee (`INR`).
+2. **Order vs. Payment Decoupling:** `Order.status` represents fulfillment state (`PENDING_PAYMENT`, `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`), whereas `PaymentRecord.status` tracks financial settlement (`INITIATED`, `SUCCESS`, `FAILED`, `REFUNDED`).
+3. **Webhook Idempotency:** Webhook processing checks if `PaymentRecord` already contains `gatewayPaymentId` or if `Order.status === 'PAID'` before decrementing inventory or triggering emails, preventing duplicate side-effects.
+4. **Soft Deletions vs Inactive Flags:** Products and variants utilize `isActive: Boolean` and `isAvailable: Boolean` rather than hard deletion to prevent broken foreign key references in historical orders.
+5. **Optimistic Locking:** Stock reservation during checkout concurrency will employ transactional atomic updates (`stockQuantity >= requestedQuantity`).

@@ -54,7 +54,7 @@ Every touchpoint—from visual aesthetics and fragrance notes breakdowns to chec
 
 ## 5. Scope Definition: MVP vs. Future Horizons
 
-### 5.1 MVP Scope (Phase 1–4)
+### 5.1 MVP Scope (Phases 1 through 10 of the Approved 11-Phase Plan)
 - **Storefront & Catalog:**
   - Curated homepage with hero brand story, featured fragrances, and olfactory family collections.
   - Product Listing Page (PLP) with filtering by Olfactory Family, Concentration, and Price.
