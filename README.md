@@ -1,0 +1,94 @@
+# Rudhaif Perfumes — Luxury E-Commerce Platform
+
+> **Artisanal Fragrance House | Digital Flagship Storefront & Management System**
+
+---
+
+## 1. Executive Overview
+
+**Rudhaif Perfumes** is a premium e-commerce platform dedicated to offering fine artisanal fragrances. The platform combines a luxurious, sensory-driven customer storefront with an intuitive administrative dashboard and robust server-side commerce engine within a unified Next.js application.
+
+- **Primary Market:** India (INR currency `₹`, pan-India shipping, Indian address/pincode validation).
+- **Expansion Readiness:** Architectural readiness for international markets (multi-currency, cross-border shipping).
+- **Payment Policy:** Exclusively digital/online payments (strict **No Cash on Delivery** policy).
+- **Aesthetic Benchmark:** Haute-parfumerie digital luxury — refined typography, immersive scent profiles (Top, Heart, Base notes), seamless interactions, and high-performance visual storytelling.
+
+---
+
+## 2. Project Status & Methodology
+
+This project follows a strict **documentation-first, milestone-based development lifecycle**. 
+
+* **Current Stage:** Phase 1 — Project Initialization & Foundation Preparation.
+* **Application Scaffolding:** Pending formal sign-off on Phase 1 foundation artifacts.
+* **Branch Strategy:** `main` (production-ready releases), `develop` (integration), and feature branches (`feat/*`, `fix/*`, `docs/*`).
+
+---
+
+## 3. Approved Technology Stack
+
+| Layer | Technology | Purpose & Justification |
+| :--- | :--- | :--- |
+| **Framework** | Next.js (App Router) | High-performance React framework supporting SSR, SSG, and Server Actions |
+| **Language** | TypeScript (v5+) | Strict type safety, self-documenting models, and runtime bug minimization |
+| **Styling** | Tailwind CSS | Utility-first, performance-oriented CSS design system |
+| **UI Components** | shadcn/ui (Radix UI) | Accessible, unstyled headless primitives customized for luxury aesthetics |
+| **Database** | PostgreSQL | Enterprise-grade relational database for transactional integrity and ACID compliance |
+| **ORM** | Prisma | Type-safe database client and schema migration workflow |
+| **Authentication** | Auth.js (NextAuth v5) | Robust session management, OAuth providers, and role-based access control (RBAC) |
+| **Media Management**| Cloudinary | Cloud-hosted, responsive image transformation, optimization, and CDN delivery |
+| **Transactional Email** | Resend | Modern developer-first API for transactional order confirmations and notifications |
+| **Version Control** | Git & GitHub | Distributed version control and collaboration workflow |
+| **Payment Gateway** | *Pending Selection* | Decision pending between India-focused gateways (Razorpay, Cashfree, PhonePe) |
+
+---
+
+## 4. Documentation Index
+
+The repository maintains comprehensive architectural and engineering documentation:
+
+1. [PROJECT_REQUIREMENTS.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/PROJECT_REQUIREMENTS.md) — Business requirements, MVP scope, user personas, and regulatory assumptions.
+2. [TECH_STACK.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/TECH_STACK.md) — Detailed technical stack justification, dependencies, and environment definitions.
+3. [ARCHITECTURE.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/ARCHITECTURE.md) — System boundaries, application structure, security model, and performance patterns.
+4. [DATABASE_SCHEMA.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/DATABASE_SCHEMA.md) — Conceptual and logical entity-relationship design, indexing, and migration rules.
+5. [API_CONTRACTS.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/API_CONTRACTS.md) — Server Actions and Route Handler conventions, validation schemas, and error shapes.
+6. [DESIGN_SYSTEM.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/DESIGN_SYSTEM.md) — Visual luxury design tokens, color palette, typography, micro-interactions, and UI rules.
+7. [IMPLEMENTATION_PLAN.md](file:///C:/Users/KENZ%20SALIH/.gemini/antigravity-ide/scratch/rudhaif-perfumes/IMPLEMENTATION_PLAN.md) — Phased milestone delivery, tasks, acceptance criteria, and dependency mapping.
+
+---
+
+## 5. Development Conventions & Setup
+
+### Prerequisites
+- **Node.js:** `>= 20.x LTS`
+- **Package Manager:** `npm` (`>= 10.x`) or `pnpm`
+- **PostgreSQL Database:** Local or managed instance (e.g., Neon / Supabase)
+- **Git:** `>= 2.40`
+
+### Repository Setup Workflow
+```bash
+# Clone the repository
+git clone <repository-url>
+cd rudhaif-perfumes
+
+# Environment Configuration
+cp .env.example .env.local
+
+# Dependency Installation (Run only after Phase 1 sign-off)
+npm install
+
+# Database Synchronization (Prisma)
+npx prisma generate
+npx prisma db push
+```
+
+### Environment Security & Hygiene
+- Secrets (`.env`, `.env.local`, credentials) must **never** be committed to version control.
+- Review `.gitignore` before staging any changes.
+- Use `.env.example` as the canonical template for required environment keys.
+
+---
+
+## 6. License & Proprietary Notice
+
+Copyright © 2026 Rudhaif Perfumes. All rights reserved. Commercial proprietary software.
