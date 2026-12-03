@@ -7,13 +7,13 @@
 The development of **Rudhaif Perfumes** adheres strictly to the approved **11-phase, milestone-gated, documentation-first engineering roadmap**. Progression between phases requires meeting all defined acceptance criteria and obtaining formal stakeholder sign-off.
 
 ```
-Phase 1: Project Planning & Architecture (CURRENT)
+Phase 1: Project Planning & Architecture (COMPLETED — Expanded for Oud, Charcoal & Mabkhara)
    │
-   ▼ [Approval Gate 1]
-Phase 2: Design Exploration (Visual tokens, flacon photography guidelines, UI prototypes)
+   ▼ [Fast-Tracked per Stakeholder Directive]
+Phase 2: Design Exploration (Tokens & Guidelines Embedded in Phase 3)
    │
-   ▼ [Approval Gate 2]
-Phase 3: Application Foundation (Next.js App Router, TypeScript, Tailwind, shadcn/ui)
+   ▼ [Active]
+Phase 3: Application Foundation (Next.js App Router, TypeScript, Tailwind, Luxury UI Shell) (CURRENT)
    │
    ▼ [Approval Gate 3]
 Phase 4: Database & Backend Foundation (PostgreSQL, Prisma schema, Auth.js, Cloudinary, Resend)
@@ -170,20 +170,21 @@ Phase 11: Post-Launch Improvements (International expansion, multi-currency, loy
 
 ---
 
-### Phase 8: Administrative Dashboard
+### Phase 8: Admin Mobile App & Operations API
 - **Prerequisites:** Sign-off on Phase 7 payments.
-- **Objective:** Comprehensive back-office management for store owners and fulfillment staff.
+- **Objective:** Deliver a dedicated **Admin Mobile App** backed by secure `/api/admin/*` REST endpoints for store owners and fulfillment staff.
 - **Key Tasks:**
-  1. Secure `/admin` dashboard protected by Next.js middleware and server-side RBAC checks.
-  2. Catalog Management: CRUD for products, variants (SKU, price, stock), categories, and fragrance notes.
-  3. Cloudinary direct-upload modal for perfume flacon photography.
-  4. Order Lifecycle Pipeline: Filter by status (`PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`).
-  5. Shipment Fulfillment: Enter courier name and AWB tracking number; trigger dispatch notification email to customer.
-  6. Inventory Monitoring: Real-time stock counts and low-inventory warnings.
+  1. Secure `/api/admin/*` REST endpoints (`GET /api/admin/overview`, `GET/PATCH /api/admin/orders`, `/api/admin/products`, `/api/media/sign`) protected by Bearer token authentication (`ADMIN_API_SECRET`).
+  2. Build the Admin Mobile App (React Native / Expo or Flutter) consuming the `/api/admin/*` API.
+  3. Catalog Management: CRUD for products, variants (SKU, price, stock), categories, and fragrance notes.
+  4. Cloudinary direct-upload flow from mobile camera/gallery for perfume, oud, and coal photography.
+  5. Order Lifecycle Pipeline: Filter by status (`PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`).
+  6. Shipment Fulfillment: Enter courier name and AWB tracking number; trigger dispatch notification email to customer.
+  7. Inventory Monitoring: Real-time stock counts and low-inventory push/alert indicators.
 - **Acceptance Criteria:**
-  - Non-admin users strictly denied access to `/admin`.
-  - Admin changes immediately reflected on storefront via Next.js cache revalidation.
-  - Fulfillment operators can assign tracking numbers and transition order statuses.
+  - Unauthenticated requests to `/api/admin/*` strictly return `401 Unauthorized`.
+  - Admin mobile app updates immediately reflect on the storefront via Next.js cache revalidation.
+  - Fulfillment operators can assign tracking numbers and transition order statuses from mobile.
 
 ---
 

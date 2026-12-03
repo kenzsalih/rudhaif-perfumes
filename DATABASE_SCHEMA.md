@@ -96,26 +96,28 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - `displayOrder` (Int, default: 0)
 
 #### `Product`
-*The core fragrance entity representing master perfume identity.*
+*The core catalog entity supporting Perfumes, Oud & Bakhoor, Charcoal/Coal, and Burners/Mabkhara.*
 - `id` (UUID / CUID, Primary Key)
 - `categoryId` (UUID, Foreign Key -> `Category.id`)
-- `name` (String, e.g., "Sultan's Velvet")
+- `productType` (Enum: `PERFUME`, `OUD_BAKHOOR`, `CHARCOAL`, `ACCESSORY`, Indexed)
+- `name` (String, e.g., `"Sultan's Velvet"`, `"Assam Royal Agarwood Chips"`, `"Hexagonal Coconut Bakhoor Coal"`)
 - `slug` (String, Unique, Indexed)
-- `tagline` (String, short sensory hook)
-- `description` (Text, long-form poetic storytelling)
-- `olfactoryFamily` (Enum: `ORIENTAL`, `WOODY`, `FLORAL`, `FRESH`, `AMBER`, `GOURMAND`)
-- `concentration` (Enum: `EXTRAIT_DE_PARFUM`, `EAU_DE_PARFUM`, `ATTAR_OIL`)
-- `longevity` (String, e.g., "12+ Hours")
-- `sillage` (String, e.g., "Enormous / Pronounced")
+- `tagline` (String, short sensory or ritual hook)
+- `description` (Text, long-form poetic storytelling & usage ritual)
+- `olfactoryFamily` (Enum: `ORIENTAL`, `WOODY`, `FLORAL`, `FRESH`, `AMBER`, `GOURMAND`, nullable — required for perfumes, optional for oud, null for coal/burners)
+- `concentration` (Enum: `EXTRAIT_DE_PARFUM`, `EAU_DE_PARFUM`, `ATTAR_OIL`, nullable — applicable to liquid/oil fragrances)
+- `longevity` (String, nullable — e.g., `"12+ Hours"`)
+- `sillage` (String, nullable — e.g., `"Enormous / Pronounced"`)
+- `specifications` (JSON, nullable — flexible ritual/technical specs such as `{ origin, woodGrade, burnTime, smokeless, ignitionType, material, dimensions }`)
 - `isActive` (Boolean, default: true, Indexed)
 - `isFeatured` (Boolean, default: false)
 - `createdAt` / `updatedAt` (DateTime)
 
 #### `FragranceNote` & `ProductNoteMap`
-*Models individual olfactory notes and links them to products with note tiers.*
+*Models individual olfactory notes and links them to perfumes and scented oud/bakhoor with note tiers.*
 - `FragranceNote`:
   - `id` (UUID / CUID, Primary Key)
-  - `name` (String, Unique, e.g., "Cambodian Oud", "Damascena Rose", "Bergamot")
+  - `name` (String, Unique, e.g., `"Cambodian Oud"`, `"Damascena Rose"`, `"Bergamot"`)
   - `description` (String, optional)
 - `ProductNoteMap`:
   - `productId` (UUID, Foreign Key -> `Product.id`)
@@ -123,11 +125,13 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
   - `tier` (Enum: `TOP`, `HEART`, `BASE`)
 
 #### `ProductVariant`
-*Manages purchasable bottle volumes, SKUs, inventory, and variant-specific pricing in INR.*
+*Manages purchasable volumes, weights, pack counts, SKUs, inventory, and variant-specific pricing in INR.*
 - `id` (UUID / CUID, Primary Key)
 - `productId` (UUID, Foreign Key -> `Product.id`, Cascade Delete)
-- `sku` (String, Unique, Indexed, e.g., "RUD-SLV-50ML")
-- `volumeMl` (Int, e.g., 30, 50, 100)
+- `sku` (String, Unique, Indexed, e.g., `"RUD-SLV-50ML"`, `"RUD-OUD-25G"`, `"RUD-COAL-80PK"`)
+- `label` (String, display label e.g., `"50 ml"`, `"25 g"`, `"Box of 80"`, `"1 Piece"`)
+- `unitType` (Enum: `ML`, `GRAMS`, `TOLA`, `COUNT`, `PIECE`)
+- `unitValue` (Decimal(10, 2), numeric magnitude e.g., `50`, `25`, `80`, `1`)
 - `priceInr` (Decimal(10, 2), unit price in INR)
 - `compareAtPriceInr` (Decimal(10, 2), optional MSRP/strikethrough)
 - `stockQuantity` (Int, default: 0)
@@ -187,7 +191,7 @@ The database schema for **Rudhaif Perfumes** is modeled for PostgreSQL using Pri
 - `variantId` (UUID, nullable, Foreign Key -> `ProductVariant.id` with `SetNull` on delete)
 - `productName` (String, frozen snapshot)
 - `variantSku` (String, frozen snapshot)
-- `volumeMl` (Int, frozen snapshot)
+- `variantLabel` (String, frozen snapshot e.g., `"50 ml"`, `"25 g"`, `"Box of 80"`)
 - `unitPriceInr` (Decimal(10, 2), frozen snapshot)
 - `quantity` (Int)
 - `totalPriceInr` (Decimal(10, 2))

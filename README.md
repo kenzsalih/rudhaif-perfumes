@@ -6,22 +6,21 @@
 
 ## 1. Executive Overview
 
-**Rudhaif Perfumes** is a premium e-commerce platform dedicated to offering fine artisanal fragrances. The platform combines a luxurious, sensory-driven customer storefront with an intuitive administrative dashboard and robust server-side commerce engine within a unified Next.js application.
+**Rudhaif Perfumes** is a premium e-commerce platform dedicated to offering fine artisanal fragrances alongside traditional scent ritual essentials—including **Oud & Bakhoor**, **Smokeless Charcoal/Coal**, and **Mabkhara Burners & Accessories**. The platform combines a luxurious, guest-first customer web storefront with a dedicated **Admin Mobile App** powered by Next.js `/api/admin/*` REST endpoints.
 
 - **Primary Market:** India (INR currency `₹`, pan-India shipping, Indian address/pincode validation).
 - **Expansion Readiness:** Architectural readiness for international markets (multi-currency, cross-border shipping).
-- **Payment Policy:** Exclusively digital/online payments (strict **No Cash on Delivery** policy).
-- **Aesthetic Benchmark:** Haute-parfumerie digital luxury — refined typography, immersive scent profiles (Top, Heart, Base notes), seamless interactions, and high-performance visual storytelling.
+- **Payment Policy:** Exclusively digital/online payments via **Razorpay** (strict **No Cash on Delivery** policy).
+- **Aesthetic Benchmark:** Haute-parfumerie digital luxury — refined typography, immersive scent profiles (Top, Heart, Base notes), ritual specifications for oud & coal, seamless interactions, and high-performance visual storytelling.
 
 ---
 
 ## 2. Project Status & Methodology
 
-This project follows a strict **documentation-first, milestone-based development lifecycle**. 
+This project follows a structured **11-phase milestone delivery lifecycle**. Per stakeholder direction, Phase 1 documentation has been expanded to include Oud, Charcoal, and Burners, Razorpay has been selected, and **Phase 3 — Application Foundation** is actively underway.
 
-* **Current Stage:** Phase 1 — Project Planning & Architecture (Phase 1 of 11).
-* **Next Stage:** Phase 2 — Design Exploration (Visual tokens, flacon photography guidelines, UI prototypes).
-* **Application Foundation:** Phase 3 (Strictly following Phase 2 sign-off).
+* **Current Stage:** Phase 3 — Application Foundation (Next.js App Router, TypeScript, Tailwind CSS, Design Tokens, and Storefront Foundation).
+* **Next Stage:** Phase 4 — Database & Backend Foundation (PostgreSQL, Prisma Migrations, Auth.js, Cloudinary, Resend).
 * **Branch Strategy:** `main` (production-ready releases), `develop` (integration), and feature branches (`feat/*`, `fix/*`, `docs/*`).
 
 ---
@@ -40,7 +39,7 @@ This project follows a strict **documentation-first, milestone-based development
 | **Media Management**| Cloudinary | Cloud-hosted, responsive image transformation, optimization, and CDN delivery |
 | **Transactional Email** | Resend | Modern developer-first API for transactional order confirmations and notifications |
 | **Version Control** | Git & GitHub | Distributed version control and collaboration workflow |
-| **Payment Gateway** | *Pending Selection* | Decision pending between India-focused gateways (Razorpay, Cashfree, PhonePe) |
+| **Payment Gateway** | Razorpay | India-focused online payments (UPI, Cards, Net Banking) with HMAC webhook verification |
 
 ---
 

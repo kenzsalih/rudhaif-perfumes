@@ -29,9 +29,9 @@ The technology stack for **Rudhaif Perfumes** is selected to deliver a blazing-f
                                        |
                                        v
                               +--------------------+
-                              |  PAYMENT GATEWAY   |
-                              | [Pending Selection]|
-                              | Razorpay/Cashfree  |
+|                              |  PAYMENT GATEWAY   |
+                              |      Razorpay      |
+                              | UPI/Cards/NetBank  |
                               +--------------------+
 ```
 

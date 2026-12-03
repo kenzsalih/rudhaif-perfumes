@@ -14,10 +14,8 @@ The single Next.js codebase is logically segmented into three distinct functiona
 
 ```
 src/app/
-├── (storefront)/        # Public Customer Experience (Luxury aesthetic, SSR/SSG, SEO-optimized)
-├── (admin)/             # Back-Office Administrative Suite (RBAC-protected, data-dense)
-├── (auth)/              # Authentication Flows (Login, Register, Password Reset)
-└── api/                 # Webhooks & External Integration Route Handlers (Payment callbacks, Cloudinary)
+├── (storefront)/        # Public Guest Customer Experience (Luxury aesthetic, SSR/SSG, SEO-optimized)
+└── api/                 # Webhooks, Razorpay, Cloudinary & Admin Mobile App REST API (/api/admin/*)
 ```
 
 ### 2.1 Domain Responsibilities

@@ -32,13 +32,14 @@ Every touchpoint—from visual aesthetics and fragrance notes breakdowns to chec
 
 ## 3. Brand & Presentation Requirements
 
-- **Sensory Olfactory Storytelling:** Perfumes cannot be smelled through screens; the platform must vividly articulate fragrance character:
-  - Fragrance Families (Oriental, Woody, Floral, Fresh, Gourmand, Amber).
-  - Note Pyramid: **Top Notes** (initial impression), **Heart/Middle Notes** (main theme), and **Base Notes** (lasting sillage).
-  - Longevity & Sillage indicators (e.g., Moderate, Long-lasting, Intimate, Enormous).
-  - Concentration classifications (Extrait de Parfum, Eau de Parfum, Attar/Oil).
-- **High-Definition Imagery:** Multiple visual angles (flacon detail, atomiser close-up, unboxing experience, mood/lifestyle compositions).
-- **Flacon Variants:** Multi-volume support per product (e.g., 30ml, 50ml, 100ml, Sample/Discovery Vials).
+- **Sensory Olfactory Storytelling (Perfumes & Oud):** Perfumes and artisanal bakhoor cannot be smelled through screens; the platform must vividly articulate fragrance character:
+  - Product Categories: **Artisanal Perfumes** (Extrait de Parfum, Eau de Parfum, Attar/Oud Oil), **Oud & Bakhoor** (Agarwood Chips, Oud Muattar, Bakhoor Blocks), **Charcoal & Coal** (Smokeless Coconut Coal, Quick-Light Bakhoor Discs), and **Burners & Accessories** (Brass/Ceramic Mabkhara, Tongs, Gift Sets).
+  - Fragrance Families (Oriental, Woody, Floral, Fresh, Amber, Gourmand, Woody-Smoky).
+  - Note Pyramid (for Perfumes & Scented Oud/Bakhoor): **Top Notes** (initial impression), **Heart/Middle Notes** (main theme), and **Base Notes** (lasting sillage).
+  - Longevity & Sillage indicators (e.g., Moderate, Long-lasting, Intimate, Enormous) for perfumes; Origin, Wood Grade, and Burn Duration/Smokelessness specs for Oud, Charcoal, and Burners.
+  - Concentration classifications (`Extrait de Parfum`, `Eau de Parfum`, `Attar / Pure Oil`, plus `Not Applicable` for raw charcoal & burners).
+- **High-Definition Imagery:** Multiple visual angles (flacon/product detail, atomiser or wood grain close-up, burning/ritual mood compositions, unboxing experience).
+- **Flexible Variants:** Multi-unit variant support tailored per category (e.g., `30 ml`, `50 ml`, `100 ml` for perfumes; `10 g`, `25 g`, `50 g`, `1 Tola` for oud & bakhoor; `Pack of 10`, `Box of 80`, `500 g` for charcoal; `1 Piece` / `Gift Set` for mabkhara & accessories).
 
 ---
 
@@ -62,14 +63,14 @@ Every touchpoint—from visual aesthetics and fragrance notes breakdowns to chec
   - Persistent shopping cart (session-based for guests, database-synced for registered users).
   - Single-page checkout with Indian address validation and online payment gateway integration.
   - Order confirmation screen and instant email receipt via Resend.
-- **Customer Account Portal:**
-  - Secure authentication via Auth.js (Magic Link / Email + Password / Google OAuth).
-  - Profile management, saved delivery addresses, and order history with live status.
-- **Admin Dashboard:**
-  - Secure role-protected back-office (`/admin`).
-  - Product catalog CRUD (metadata, pricing, volume variants, note pyramids, Cloudinary image upload).
-  - Order management pipeline (Unfulfilled -> Processing -> Dispatched -> Completed / Refunded).
-  - Basic analytics (gross revenue, order counts, top-selling fragrances, low-stock alerts).
+- **Customer Storefront Experience (Guest-First):**
+  - Frictionless guest browsing, persistent local bag, and single-page Indian checkout without requiring account login or registration.
+  - Customer account login/order-history portal is deferred to a future post-MVP release.
+- **Admin Mobile App (Operations & Catalog):**
+  - Dedicated **Admin Mobile App** (instead of a web `/admin` portal) authenticated via Bearer token against Next.js `/api/admin/*` REST endpoints.
+  - Product catalog CRUD (metadata, pricing, multi-unit variants, note pyramids, Cloudinary signed uploads).
+  - Order management pipeline (`PAID` -> `PROCESSING` -> `SHIPPED` -> `DELIVERED` / `REFUNDED`).
+  - Basic analytics (gross revenue, order counts, top-selling offerings, low-stock alerts).
 
 ### 5.2 Out of Scope for MVP (Future Roadmap)
 - Cash on Delivery (COD) — explicitly rejected.
@@ -97,10 +98,8 @@ Every touchpoint—from visual aesthetics and fragrance notes breakdowns to chec
 The following items are documented as **unresolved** and require formal stakeholder approval before implementation:
 
 1. **Payment Gateway Provider Selection:**
-   - *Option A:* Razorpay (Industry standard for India, comprehensive UPI and card support).
-   - *Option B:* Cashfree Payments (Competitive processing rates, robust webhooks).
-   - *Option C:* PhonePe Payment Gateway (High UPI success rates in India).
-   - *Decision Status:* **Pending Approval**.
+   - **Selected:** **Razorpay** (UPI, Credit/Debit Cards, Net Banking, HMAC webhook verification).
+   - *Decision Status:* **Approved (Razorpay)**.
 2. **Legal & Compliance Documents:**
    - Terms of Service, Return & Exchange Policy (fragrances typically non-returnable once unsealed for hygienic reasons), Shipping Policy, and Privacy Policy texts.
    - *Decision Status:* **Pending Stakeholder Provision**.
