@@ -26,6 +26,7 @@ export interface InitiateCheckoutData {
   gatewayOrderId: string;
   currency: "INR";
   isSandbox: boolean;
+  razorpayKeyId?: string;
 }
 
 export async function initiateCheckoutAction(
@@ -136,6 +137,9 @@ export async function initiateCheckoutAction(
           gatewayOrderId: razorpayOrder.id,
           currency: "INR",
           isSandbox: razorpayOrder.isSandbox,
+          razorpayKeyId: razorpayOrder.isSandbox
+            ? undefined
+            : process.env.PAYMENT_GATEWAY_KEY_ID,
         },
       };
     } catch (err) {

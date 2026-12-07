@@ -42,8 +42,12 @@ export async function loadApiConfig(): Promise<AdminApiConfig> {
 }
 
 export async function saveApiConfig(config: AdminApiConfig): Promise<void> {
+  let normalizedUrl = config.baseUrl.replace(/\/+$/, "").trim();
+  if (normalizedUrl.startsWith("http://") && normalizedUrl.includes(".vercel.app")) {
+    normalizedUrl = normalizedUrl.replace("http://", "https://");
+  }
   const sanitized: AdminApiConfig = {
-    baseUrl: config.baseUrl.replace(/\/+$/, "").trim(),
+    baseUrl: normalizedUrl,
     bearerToken: config.bearerToken.trim(),
   };
   memoryConfig = sanitized;

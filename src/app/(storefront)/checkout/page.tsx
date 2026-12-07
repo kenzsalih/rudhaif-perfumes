@@ -12,6 +12,20 @@ import {
 import { initiateCheckoutAction } from "@/actions/checkout/initiate-checkout";
 import { verifyPaymentAction } from "@/actions/checkout/verify-payment";
 
+function loadRazorpaySdk(): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false);
+  if (window.Razorpay) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 export default function CheckoutPage() {
   const { items, subtotalInr, clearCart } = useCart();
   const [formData, setFormData] = useState({
@@ -80,8 +94,8 @@ export default function CheckoutPage() {
         return;
       }
 
-      // In sandbox mode (before live Razorpay keys are configured), confirm immediately.
-      if (initRes.data.isSandbox) {
+      // In sandbox mode (before Razorpay keys are configured), confirm immediately.
+      if (initRes.data.isSandbox || !initRes.data.razorpayKeyId) {
         const verifyRes = await verifyPaymentAction({
           orderId: initRes.data.orderId,
           gatewayOrderId: initRes.data.gatewayOrderId,
@@ -97,13 +111,72 @@ export default function CheckoutPage() {
 
         clearCart();
         setOrderSubmitted(verifyRes.data.orderNumber);
-      } else {
-        clearCart();
-        setOrderSubmitted(initRes.data.orderNumber);
+        setSubmitting(false);
+        return;
       }
+
+      // Live / Test Razorpay Checkout Modal
+      const loaded = await loadRazorpaySdk();
+      if (!loaded || !window.Razorpay) {
+        setSubmitError(
+          "Unable to load Razorpay Checkout. Check your internet connection and try again."
+        );
+        setSubmitting(false);
+        return;
+      }
+
+      const rzp = new window.Razorpay({
+        key: initRes.data.razorpayKeyId,
+        amount: Math.round(initRes.data.amountInr * 100),
+        currency: initRes.data.currency,
+        name: "Rudhaif Perfumes",
+        description: `Order ${initRes.data.orderNumber}`,
+        order_id: initRes.data.gatewayOrderId,
+        prefill: {
+          name: parsed.data.customer.name,
+          email: parsed.data.customer.email,
+          contact: parsed.data.customer.phone,
+        },
+        theme: {
+          color: "#C5A880",
+        },
+        modal: {
+          ondismiss: () => {
+            setSubmitting(false);
+            setSubmitError("Payment window closed before completion.");
+          },
+        },
+        handler: async (response) => {
+          const verifyRes = await verifyPaymentAction({
+            orderId: initRes.data.orderId,
+            gatewayOrderId: response.razorpay_order_id,
+            gatewayPaymentId: response.razorpay_payment_id,
+            gatewaySignature: response.razorpay_signature,
+          });
+
+          if (!verifyRes.success) {
+            setSubmitError(verifyRes.error.message);
+            setSubmitting(false);
+            return;
+          }
+
+          clearCart();
+          setOrderSubmitted(verifyRes.data.orderNumber);
+          setSubmitting(false);
+        },
+      });
+
+      rzp.on("payment.failed", (failure) => {
+        setSubmitError(
+          failure.error?.description ||
+            "Payment failed. Please retry via UPI, Card, or Net Banking."
+        );
+        setSubmitting(false);
+      });
+
+      rzp.open();
     } catch {
       setSubmitError("Unable to initiate checkout. Please try again.");
-    } finally {
       setSubmitting(false);
     }
   };
