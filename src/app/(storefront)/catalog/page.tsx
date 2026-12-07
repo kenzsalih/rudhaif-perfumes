@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { PRODUCTS } from "@/lib/catalog/sample-products";
+import { getCatalogProducts } from "@/lib/catalog/queries";
 import { CatalogGrid } from "@/components/storefront/catalog-grid";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Catalog — Perfumes, Oud, Charcoal & Mabkhara",
@@ -11,9 +13,12 @@ export const metadata: Metadata = {
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string; q?: string }>;
 }) {
-  const params = await searchParams;
+  const [params, products] = await Promise.all([
+    searchParams,
+    getCatalogProducts(),
+  ]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -30,7 +35,12 @@ export default async function CatalogPage({
         </p>
       </div>
 
-      <CatalogGrid products={PRODUCTS} initialType={params.type} />
+      <CatalogGrid
+        key={params.q ?? ""}
+        products={products}
+        initialType={params.type}
+        initialQuery={params.q}
+      />
     </div>
   );
 }

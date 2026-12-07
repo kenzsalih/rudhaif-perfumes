@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, Flame, ShieldCheck, Sparkles } from "lucide-react";
-import { CATEGORIES, PRODUCTS } from "@/lib/catalog/sample-products";
+import { CATEGORIES } from "@/lib/catalog/sample-products";
+import { getCatalogProducts } from "@/lib/catalog/queries";
 import { ProductCard } from "@/components/storefront/product-card";
 
-export default function HomePage() {
-  const featured = PRODUCTS.filter((p) => p.isFeatured);
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const products = await getCatalogProducts();
+  const featured = products.filter((p) => p.isFeatured);
 
   return (
     <div>

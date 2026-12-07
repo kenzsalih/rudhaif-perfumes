@@ -52,17 +52,32 @@ export function Footer() {
 
         <div>
           <h3 className="mb-4 text-xs uppercase tracking-[0.2em] text-gold-500">
-            Shopping &amp; Checkout
+            Policies &amp; Support
           </h3>
           <ul className="space-y-2.5 text-sm text-neutral-300">
             <li>
-              <Link href="/catalog" className="hover:text-gold-400">
-                Browse Full Catalog
+              <Link href="/contact" className="hover:text-gold-400">
+                Contact Us
               </Link>
             </li>
             <li>
-              <Link href="/checkout" className="hover:text-gold-400">
-                Guest Checkout (Razorpay)
+              <Link href="/shipping-policy" className="hover:text-gold-400">
+                Shipping Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className="hover:text-gold-400">
+                Refund &amp; Cancellation Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-gold-400">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-gold-400">
+                Terms of Service
               </Link>
             </li>
           </ul>

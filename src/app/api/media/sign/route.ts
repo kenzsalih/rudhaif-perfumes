@@ -36,6 +36,10 @@ export async function POST(req: Request) {
   }
 
   const signed = createCloudinaryUploadSignature(parsed.data);
-  return NextResponse.json(signed);
+  return NextResponse.json({
+    ...signed,
+    cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+    folder: parsed.data.folder,
+  });
 }
 

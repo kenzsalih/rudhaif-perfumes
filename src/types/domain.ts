@@ -57,6 +57,7 @@ export interface ProductItem {
   notes: ProductNote[];
   specifications: ProductSpec[];
   variants: ProductVariant[];
+  imageUrl?: string;
   accentTone: "gold" | "amber" | "ember" | "bronze";
   isFeatured: boolean;
 }

@@ -25,6 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
           productType={product.productType}
           accentTone={product.accentTone}
           title={product.name}
+          imageUrl={product.imageUrl}
         />
       </Link>
 

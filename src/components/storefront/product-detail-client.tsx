@@ -52,6 +52,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             productType={product.productType}
             accentTone={product.accentTone}
             title={product.name}
+            imageUrl={product.imageUrl}
           />
         </div>
 

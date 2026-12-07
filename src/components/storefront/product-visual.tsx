@@ -5,6 +5,7 @@ interface ProductVisualProps {
   productType: ProductType;
   accentTone?: ProductItem["accentTone"];
   title: string;
+  imageUrl?: string;
   compact?: boolean;
   className?: string;
 }
@@ -24,9 +25,32 @@ export function ProductVisual({
   productType,
   accentTone = "gold",
   title,
+  imageUrl,
   compact = false,
   className,
 }: ProductVisualProps) {
+  if (imageUrl) {
+    return (
+      <div
+        className={cn(
+          "relative overflow-hidden bg-noir-900 border border-noir-800",
+          compact ? "aspect-square" : "aspect-[3/4]",
+          className
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imageUrl}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <span className="absolute bottom-3 left-3 bg-noir-950/75 px-2 py-0.5 text-[10px] font-sans uppercase tracking-[0.22em] text-gold-500">
+          {productType.replace("_", " ")}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
